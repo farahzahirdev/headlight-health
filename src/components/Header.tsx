@@ -27,56 +27,63 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="site-header">
-      <div className="wrap header-bar">
-        <a href="#top" className="header-logo" aria-label="Headlight, top of page">
-          <Image src={logo} alt="Headlight" sizes="200px" priority />
-        </a>
-        <nav className="header-nav" aria-label="Page sections">
-          {PAGE.nav.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
-            </a>
-          ))}
-        </nav>
-        <div className="header-actions">
-          <a href={PHONE_HREF} className="header-phone" aria-label={`Call ${PHONE}`}>
-            <PhoneIcon className="btn-icon" />
-            <span>{PHONE}</span>
+    <>
+      <header className="site-header">
+        <div className="wrap header-bar">
+          <a href="#top" className="header-logo" aria-label="Headlight, top of page">
+            <Image src={logo} alt="Headlight" sizes="200px" priority />
           </a>
-          <BookButton className="btn-sm header-book" label="Book Consultation" shortLabel="Book" />
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-expanded={open}
-            aria-controls={menuId}
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? <CloseIcon className="btn-icon" /> : <MenuIcon className="btn-icon" />}
-            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          </button>
-        </div>
-      </div>
-      <div
-        id={menuId}
-        className={`mobile-menu${open ? " is-open" : ""}`}
-        aria-hidden={!open}
-        inert={!open}
-      >
-        <div className="mobile-menu-inner">
-          <nav aria-label="Mobile">
+          <nav className="header-nav" aria-label="Page sections">
             {PAGE.nav.map((link) => (
-              <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              <a key={link.href} href={link.href}>
                 {link.label}
               </a>
             ))}
-            <a href="#qualify" onClick={() => setOpen(false)}>
-              Find out if you Qualify
-            </a>
-            <a href={PHONE_HREF}>Call {PHONE}</a>
           </nav>
+          <div className="header-actions">
+            <a href={PHONE_HREF} className="header-phone" aria-label={`Call ${PHONE}`}>
+              <PhoneIcon className="btn-icon" />
+              <span>{PHONE}</span>
+            </a>
+            <BookButton className="btn-sm header-book" label="Book Consultation" shortLabel="Book" />
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-expanded={open}
+              aria-controls={menuId}
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? <CloseIcon className="btn-icon" /> : <MenuIcon className="btn-icon" />}
+              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+        <div
+          id={menuId}
+          className={`mobile-menu${open ? " is-open" : ""}`}
+          aria-hidden={!open}
+          inert={!open}
+        >
+          <div className="mobile-menu-inner">
+            <nav aria-label="Mobile">
+              {PAGE.nav.map((link) => (
+                <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+                  {link.label}
+                </a>
+              ))}
+              <a href="#qualify" onClick={() => setOpen(false)}>
+                Find out if you Qualify
+              </a>
+              <a href={PHONE_HREF}>Call {PHONE}</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+      <div
+        className={`menu-backdrop${open ? " is-open" : ""}`}
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+      />
+    </>
   );
 }

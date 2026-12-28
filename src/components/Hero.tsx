@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { BookButton, CallButton, QualifyButton } from "@/components/CTAButtons";
 import { PAGE } from "@/content/copy";
-import hero from "../../public/images/hero-home.jpg";
+import hero from "../../public/images/hero-calm.jpg";
 
 export default function Hero() {
   return (

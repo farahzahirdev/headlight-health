@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
+import { Playfair_Display, Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import Script from "next/script";
 import { PAGE } from "@/content/copy";
 import "./globals.css";
@@ -13,6 +13,12 @@ const display = Red_Hat_Display({
 const text = Red_Hat_Text({
   subsets: ["latin"],
   variable: "--font-text",
+  display: "swap",
+});
+
+const serif = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -37,7 +43,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable} ${serif.variable}`}>
       <body>
         {children}
         <Script src="https://go.4tms.com/js/form_embed.js" strategy="afterInteractive" />
